@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assinar — Unfollow Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+  :root{
+    --ink:#150A1E;
+    --surface-1:#1F1129;
+    --surface-2:#2A1638;
+    --paper:#F7F1EC;
+    --text-secondary:#A79BB8;
+    --text-muted:#7C7089;
+    --border:rgba(255,255,255,0.09);
+    --ig-blue:#405DE6;
+    --ig-purple:#833AB4;
+    --ig-pink:#C13584;
+    --ig-red:#E1306C;
+    --ig-orange:#F77737;
+    --ig-yellow:#FCAF45;
+    --ig-gradient: linear-gradient(45deg, var(--ig-blue), var(--ig-purple) 30%, var(--ig-pink) 55%, var(--ig-red) 70%, var(--ig-orange) 85%, var(--ig-yellow));
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--ink);color:var(--paper);
+    font-family:var(--font-body);line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:48px 20px 80px;
+  }
+  a{color:inherit;}
+  input{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:8px;
+    color:var(--paper);font-family:var(--font-body);font-size:14px;padding:11px 12px;
+    outline:none;transition:border-color .2s ease;
+  }
+  input:focus{border-color:var(--ig-pink);}
+  button{font-family:var(--font-body);cursor:pointer;}
+  #payBtn{
+    background:var(--ig-gradient);background-size:220% 220%;
+    color:#fff;border:none;border-radius:10px;padding:14px 20px;font-size:15px;font-weight:600;
+    animation:gradientShift 6s ease infinite;transition:opacity .2s ease, transform .15s ease;
+  }
+  #payBtn:hover{transform:translateY(-1px);}
+  #payBtn:disabled{opacity:0.7;cursor:default;transform:none;}
+  @keyframes gradientShift{
+    0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;}
+  }
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);
+    margin-bottom:24px;transition:color .15s ease;text-decoration:none;
+  }
+  .back-link:hover{color:var(--paper);}
+</style>
+</head>
+<body>
+
+<div style="max-width:680px;margin:0 auto;">
+
+  <a href="pagina-vendas-unfollow.html" class="back-link"><i class="ti ti-arrow-left"></i> Voltar para os planos</a>
+
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem;">
+    <div style="position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
+      <div class="pulse-ring" style="position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ig-pink);opacity:0;"></div>
+      <div style="width:32px;height:32px;border-radius:50%;background:var(--ig-gradient);background-size:220% 220%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;z-index:1;">
+        <i class="ti ti-brand-instagram" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div>
+      <p style="font-weight:500;font-size:15px;margin:0;">Unfollow automático</p>
+      <p style="font-size:13px;color:var(--text-secondary);margin:0;">BAGE Systems, sem risco de banimento</p>
+    </div>
+  </div>
+
+  <div id="planGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:1.5rem;">
+    <div class="planCard" data-plan="0" data-price="39.99" data-label="Básico (30%)" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.1rem;cursor:pointer;position:relative;">
+      <span style="position:absolute;top:-10px;left:12px;background:var(--ig-gradient);color:#fff;font-size:11px;padding:2px 10px;border-radius:8px;display:none;">Mais escolhido</span>
+      <i class="ti ti-arrow-up-right" style="font-size:20px;color:var(--text-muted);" aria-hidden="true"></i>
+      <p style="font-weight:500;font-size:14px;margin:10px 0 2px;">Básico</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin:0 0 10px;">remove 30% de quem não te segue</p>
+      <p style="font-size:20px;font-weight:500;margin:0;">R$ 39,99<span style="font-size:12px;color:var(--text-secondary);">/mês</span></p>
+    </div>
+    <div class="planCard" data-plan="1" data-price="59.99" data-label="Intermediário (50%)" style="background:var(--surface-2);border:2px solid var(--ig-pink);border-radius:12px;padding:1rem 1.1rem;cursor:pointer;position:relative;">
+      <span style="position:absolute;top:-10px;left:12px;background:var(--ig-gradient);color:#fff;font-size:11px;padding:2px 10px;border-radius:8px;">Mais escolhido</span>
+      <i class="ti ti-trending-up" style="font-size:20px;color:var(--ig-pink);" aria-hidden="true"></i>
+      <p style="font-weight:500;font-size:14px;margin:10px 0 2px;">Intermediário</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin:0 0 10px;">remove 50% de quem não te segue</p>
+      <p style="font-size:20px;font-weight:500;margin:0;">R$ 59,99<span style="font-size:12px;color:var(--text-secondary);">/mês</span></p>
+    </div>
+    <div class="planCard" data-plan="2" data-price="119.99" data-label="Completo (100%)" style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.1rem;cursor:pointer;position:relative;">
+      <span style="position:absolute;top:-10px;left:12px;background:var(--ig-gradient);color:#fff;font-size:11px;padding:2px 10px;border-radius:8px;display:none;">Mais escolhido</span>
+      <i class="ti ti-rocket" style="font-size:20px;color:var(--text-muted);" aria-hidden="true"></i>
+      <p style="font-weight:500;font-size:14px;margin:10px 0 2px;">Completo</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin:0 0 10px;">remove 100% de quem não te segue</p>
+      <p style="font-size:20px;font-weight:500;margin:0;">R$ 119,99<span style="font-size:12px;color:var(--text-secondary);">/mês</span></p>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-1);border-radius:12px;padding:0.85rem 1.1rem;margin-bottom:1.5rem;">
+    <span style="font-size:13px;color:var(--text-secondary);">Plano selecionado</span>
+    <span style="font-size:15px;font-weight:500;" id="selectedSummary">Intermediário, R$ 59,99/mês</span>
+  </div>
+
+  <div style="perspective:1000px;margin:0 0 1.5rem;">
+    <div id="card3d" style="position:relative;width:100%;max-width:340px;height:190px;margin:0 auto;transform-style:preserve-3d;transition:transform 0.6s ease;">
+      <div style="position:absolute;inset:0;backface-visibility:hidden;background:var(--surface-1);border:0.5px solid var(--border);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <i class="ti ti-cpu" style="font-size:22px;color:var(--text-muted);" aria-hidden="true"></i>
+          <i class="ti ti-brand-instagram" style="font-size:20px;color:var(--ig-pink);" aria-hidden="true"></i>
+        </div>
+        <p id="cardNumOut" style="font-family:var(--font-mono);font-size:18px;letter-spacing:2px;margin:0;">•••• •••• •••• ••••</p>
+        <div style="display:flex;justify-content:space-between;">
+          <p id="cardNameOut" style="font-size:12px;text-transform:uppercase;color:var(--text-secondary);margin:0;">seu nome aqui</p>
+          <p id="cardExpOut" style="font-size:12px;color:var(--text-secondary);margin:0;">MM/AA</p>
+        </div>
+      </div>
+      <div style="position:absolute;inset:0;backface-visibility:hidden;transform:rotateY(180deg);background:var(--surface-1);border:0.5px solid var(--border);border-radius:14px;padding-top:16px;">
+        <div style="height:32px;background:var(--ig-gradient);opacity:0.35;"></div>
+        <div style="margin:16px 20px 0;display:flex;justify-content:flex-end;">
+          <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:4px;padding:6px 12px;font-family:var(--font-mono);font-size:13px;" id="cardCvvOut">•••</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="formStep">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+      <div style="grid-column:span 2;">
+        <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:4px;">Nome completo</label>
+        <input id="fName" type="text" placeholder="Como está no cartão" style="width:100%;" />
+      </div>
+      <div style="grid-column:span 2;">
+        <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:4px;">E-mail</label>
+        <input id="fEmail" type="email" placeholder="voce@email.com" style="width:100%;" />
+      </div>
+      <div style="grid-column:span 2;">
+        <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:4px;">Número do cartão</label>
+        <input id="fNum" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19" style="width:100%;" />
+      </div>
+      <div>
+        <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:4px;">Validade</label>
+        <input id="fExp" type="text" inputmode="numeric" placeholder="MM/AA" maxlength="5" style="width:100%;" />
+      </div>
+      <div>
+        <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:4px;">CVV</label>
+        <input id="fCvv" type="text" inputmode="numeric" placeholder="123" maxlength="3" style="width:100%;" />
+      </div>
+    </div>
+    <button id="payBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;">
+      <i class="ti ti-lock" style="font-size:16px;" aria-hidden="true"></i>
+      <span id="payBtnLabel">Assinar Intermediário, R$ 59,99/mês</span>
+    </button>
+    <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:8px;">Pagamento simulado nesta demonstração</p>
+  </div>
+
+  <div id="successStep" style="display:none;text-align:center;padding:1.5rem 0;">
+    <svg width="56" height="56" viewBox="0 0 56 56" style="margin-bottom:12px;">
+      <circle cx="28" cy="28" r="26" fill="none" stroke="#63C99A" stroke-width="2.5"/>
+      <path id="checkPath" d="M17 29 L25 37 L39 20" fill="none" stroke="#63C99A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/>
+    </svg>
+    <p style="font-weight:500;font-size:16px;margin:0 0 4px;">Assinatura confirmada</p>
+    <p style="font-size:13px;color:var(--text-secondary);margin:0 0 16px;" id="successDetail">Intermediário, R$ 59,99 por mês, próxima cobrança em 30 dias.</p>
+    <a href="pagina-vendas-unfollow.html" style="font-size:13px;color:var(--text-secondary);">Voltar para o site ↗</a>
+  </div>
+
+</div>
+<script>
+// planos disponíveis, na mesma ordem dos cards da página de vendas
+const planData = [
+  { label: 'Básico', price: '39.99' },
+  { label: 'Intermediário', price: '59.99' },
+  { label: 'Completo', price: '119.99' }
+];
+
+let currentPlan = { label: 'Intermediário', price: '59.99' };
+
+function selectPlan(el){
+  document.querySelectorAll('.planCard').forEach(c => {
+    c.style.border = '0.5px solid var(--border)';
+    const badge = c.querySelector('span');
+    if (badge) badge.style.display = 'none';
+  });
+  el.style.border = '2px solid var(--ig-pink)';
+  const badge = el.querySelector('span');
+  if (badge) badge.style.display = 'inline-block';
+  currentPlan.label = el.dataset.label.replace(/\s*\(.*\)/, '');
+  currentPlan.price = el.dataset.price;
+  const priceFmt = parseFloat(currentPlan.price).toFixed(2).replace('.', ',');
+  document.getElementById('selectedSummary').textContent = currentPlan.label + ', R$ ' + priceFmt + '/mês';
+  document.getElementById('payBtnLabel').textContent = 'Assinar ' + currentPlan.label + ', R$ ' + priceFmt + '/mês';
+}
+
+document.querySelectorAll('.planCard').forEach(c => {
+  c.addEventListener('click', () => selectPlan(c));
+});
+
+// conecta com a página de vendas: lê ?plano=0|1|2 na URL e pré-seleciona o card correspondente
+(function preselectFromURL(){
+  const params = new URLSearchParams(window.location.search);
+  const planoParam = params.get('plano');
+  if (planoParam !== null) {
+    const el = document.querySelector('.planCard[data-plan="' + planoParam + '"]');
+    if (el) selectPlan(el);
+  }
+})();
+
+const cardEl = document.getElementById('card3d');
+const numIn = document.getElementById('fNum');
+const expIn = document.getElementById('fExp');
+const cvvIn = document.getElementById('fCvv');
+const nameIn = document.getElementById('fName');
+const numOut = document.getElementById('cardNumOut');
+const nameOut = document.getElementById('cardNameOut');
+const expOut = document.getElementById('cardExpOut');
+const cvvOut = document.getElementById('cardCvvOut');
+
+numIn.addEventListener('input', () => {
+  let digits = numIn.value.replace(/\D/g,'').slice(0,16);
+  numIn.value = digits.replace(/(.{4})/g,'$1 ').trim();
+  let padded = digits.padEnd(16,'•');
+  numOut.textContent = padded.replace(/(.{4})/g,'$1 ').trim();
+});
+
+nameIn.addEventListener('input', () => {
+  nameOut.textContent = nameIn.value.trim() ? nameIn.value.toUpperCase() : 'seu nome aqui';
+});
+
+expIn.addEventListener('input', () => {
+  let digits = expIn.value.replace(/\D/g,'').slice(0,4);
+  if (digits.length >= 3) digits = digits.slice(0,2) + '/' + digits.slice(2);
+  expIn.value = digits;
+  expOut.textContent = digits || 'MM/AA';
+});
+
+cvvIn.addEventListener('input', () => {
+  let digits = cvvIn.value.replace(/\D/g,'').slice(0,3);
+  cvvIn.value = digits;
+  cvvOut.textContent = digits.padEnd(3,'•');
+});
+
+cvvIn.addEventListener('focus', () => { cardEl.style.transform = 'rotateY(180deg)'; });
+cvvIn.addEventListener('blur', () => { cardEl.style.transform = 'rotateY(0deg)'; });
+
+document.getElementById('payBtn').addEventListener('click', () => {
+  const label = document.getElementById('payBtnLabel');
+  const btn = document.getElementById('payBtn');
+  if (!nameIn.value || !numIn.value || !expIn.value || !cvvIn.value) {
+    label.textContent = 'Preencha os dados do cartão';
+    return;
+  }
+  btn.disabled = true;
+  label.textContent = 'Processando...';
+  setTimeout(() => {
+    document.getElementById('formStep').style.display = 'none';
+    const priceFmt = parseFloat(currentPlan.price).toFixed(2).replace('.', ',');
+    document.getElementById('successDetail').textContent = currentPlan.label + ', R$ ' + priceFmt + ' por mês, próxima cobrança em 30 dias.';
+    document.getElementById('successStep').style.display = 'block';
+    const check = document.getElementById('checkPath');
+    check.style.transition = 'stroke-dashoffset 0.5s ease';
+    requestAnimationFrame(() => { check.style.strokeDashoffset = '0'; });
+  }, 1400);
+});
+
+setInterval(() => {
+  const rings = document.querySelectorAll('.pulse-ring');
+  rings.forEach(r => {
+    r.style.transition = 'none';
+    r.style.transform = 'scale(1)';
+    r.style.opacity = '0.6';
+    requestAnimationFrame(() => {
+      r.style.transition = 'transform 1.8s ease-out, opacity 1.8s ease-out';
+      r.style.transform = 'scale(1.6)';
+      r.style.opacity = '0';
+    });
+  });
+}, 1800);
+</script>
+</body>
+</html>
